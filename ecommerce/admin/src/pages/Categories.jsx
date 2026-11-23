@@ -5,33 +5,26 @@ import {
   FiMoreVertical,
 } from "react-icons/fi";
 
+import { Link } from "react-router-dom"
 import Action from "../components/Action";
 import PageHeader from "../components/PageHeader";
-import api from "../api/axiosInstance";
-import { useEffect } from "react";
-
+import TableSkeleton from "../components/TableSkeleton";
+import ErrorPage from "./ErrorPage";
+import useCategory from "../hooks/useCategory";
+import { useNavigate } from "react-router-dom";
+import StatusUpdate from "../components/StatusUpdate";
 function Categories() {
-
-  const [categories, setCategories] = useState([]);
+  const navigate = useNavigate();
   const [activeMenu, setActiveMenu] = useState(null);
+  const { loading, error, data } = useCategory()
 
-  async function fetchCategories() {
-    try {
-      const response = await api.get("category");
-      setCategories(response.data.categories);
-
-    } catch (error) {
-      console.log(error)
-    }
+  if (loading) {
+    return <TableSkeleton />
   }
 
-  useEffect(() => {
-    fetchCategories();
-  }, [])
-
-
-
-
+  if (error != null) {
+    return <ErrorPage />
+  }
 
   return (
     <div className="min-h-screen bg-[#f5f5f5] p-6">
@@ -52,13 +45,13 @@ function Categories() {
             </p>
           </div>
 
-          <button
-            type="button"
+          <Link
+            to="/admin/category/add"
             className="flex items-center gap-2 rounded-xl bg-[#155e52] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#10483f]"
           >
             <FiPlus size={18} />
             Add Category
-          </button>
+          </Link>
 
         </div>
 
@@ -93,8 +86,8 @@ function Categories() {
             {/* Table Body */}
             <tbody>
 
-              {categories.length > 0 ? (
-                categories.map((category) => (
+              {data.length > 0 ? (
+                data.map((category) => (
 
                   <tr
                     key={category._id}
@@ -129,16 +122,7 @@ function Categories() {
 
                     {/* Status */}
                     <td className="px-4 py-3">
-
-                      <span
-                        className={`rounded-full px-3 py-1.5 text-xs font-semibold ${category.status === "Active"
-                          ? "bg-green-50 text-green-500"
-                          : "bg-red-50 text-red-500"
-                          }`}
-                      >
-                        {category.status ? "Active" : "Inactive"}
-                      </span>
-
+                      <StatusUpdate status={category.status} module={`category/status-update/${category._id}`} />
                     </td>
 
                     {/* Action */}
@@ -160,15 +144,12 @@ function Categories() {
 
                       {activeMenu === category._id && (
                         <Action
-                          onView={() => {
-                            console.log("View:", category);
-                            setActiveMenu(null);
-                          }}
+
                           onEdit={() => {
-                            console.log("Edit:", category);
+                            navigate(`/admin/category/edit/${category._id}`)
                             setActiveMenu(null);
                           }}
-                          onDelete={() => handleDelete(category._id)}
+                          module={`category/delete/${category._id}`}
                         />
                       )}
 

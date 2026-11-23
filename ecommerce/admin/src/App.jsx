@@ -5,7 +5,9 @@ import DashBoard from './pages/DashBoard'
 import Analytics from './pages/Analytics'
 import Products from './pages/Products'
 import Categories from './pages/Categories'
-
+import NotFound from './pages/NotFound'
+import CategoryForm from './pages/CategoryForm'
+import { Toaster } from 'sonner'
 
 export default function App() {
   const routers = createBrowserRouter([
@@ -28,12 +30,28 @@ export default function App() {
         {
           path: "/admin/categories",
           element: <Categories />
+        },
+        {
+          path: "/admin/category/add",
+          element: <CategoryForm />
+        },
+        {
+          path: "/admin/category/edit/:id",
+          element:<CategoryForm/>
+        },
+        {
+          path: "*",
+          element: <NotFound />
         }
 
       ]
     }
   ])
   return (
-    <RouterProvider router={routers} />
+    <>
+      <Toaster position="top-right" richColors />
+      <RouterProvider router={routers} />
+    </>
+
   )
 }

@@ -95,7 +95,7 @@ export const statusUpdate = async (req, res) => {
             })
         }
 
-        await categoryModel.updateOne(id, { $set: { status: !category.status } });
+        await categoryModel.findByIdAndUpdate(id, { $set: { status: !category.status } });
         res.status(200).json({
             message: "Category Status Update Successfully",
             success: true
