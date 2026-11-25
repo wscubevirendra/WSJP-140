@@ -4,10 +4,9 @@ import uploadImage from "../utils/uploadImage.js";
 export const create = async (req, res) => {
     try {
         const file = await uploadImage(req, res, "categories");
-        console.log(file)
+    
         const { name } = req.body;
-        console.log(req.body)
-        if (!name) {
+        if (!name || !file) {
             return res.status(400).json({
                 message: "All field are required",
                 success: false
@@ -17,7 +16,7 @@ export const create = async (req, res) => {
         const category = await categoryModel.findOne({ name })
         if (category) {
             return res.status(409).json({
-                message: "category already create",
+                message: "category already created",
                 success: false
             })
         }
