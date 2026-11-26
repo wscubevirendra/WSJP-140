@@ -8,6 +8,7 @@ import Categories from './pages/Categories'
 import NotFound from './pages/NotFound'
 import CategoryForm from './pages/CategoryForm'
 import { Toaster } from 'sonner'
+import AddProduct from './pages/AddProduct'
 
 export default function App() {
   const routers = createBrowserRouter([
@@ -37,7 +38,15 @@ export default function App() {
         },
         {
           path: "/admin/category/edit/:id",
-          element:<CategoryForm/>
+          element: <CategoryForm />
+        },
+        {
+          path: "/admin/product/add",
+          element: <AddProduct />
+        },
+        {
+          path: "/admin/product/edit/:id",
+          element: <AddProduct />
         },
         {
           path: "*",
