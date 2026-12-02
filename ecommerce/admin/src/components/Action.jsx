@@ -8,7 +8,7 @@ import api from "../api/axiosInstance";
 import { toast } from "sonner";
 import Swal from 'sweetalert2'
 
-function Action({ onView = null, onEdit, module }) {
+function Action({ onView = null, onEdit, module,UploadImages=null }) {
   async function deleteHandler() {
 
     Swal.fire({
@@ -44,6 +44,18 @@ function Action({ onView = null, onEdit, module }) {
   }
   return (
     <div className="absolute right-20 top-10 z-20 w-40 rounded-xl border border-gray-100 bg-white p-2 shadow-lg">
+
+       {
+        UploadImages && (
+          <button
+            onClick={UploadImages}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-700 transition hover:bg-gray-100"
+          >
+            <FiEye size={17} />
+            Upload
+          </button>
+        )
+      }
 
       {/* View */}
       {

@@ -91,7 +91,7 @@ export const create = async (req, res) => {
 // READ ALL PRODUCTS
 export const read = async (req, res) => {
     try {
-        const products = await ProductModel.find().populate("category","name slug");
+        const products = await ProductModel.find().populate("category", "name slug");
         return res.status(200).json({
             message: "Product data fetched successfully",
             success: true,
@@ -233,6 +233,8 @@ export const deleteById = async (req, res) => {
 // UPDATE PRODUCT
 export const updateById = async (req, res) => {
     try {
+        // Upload new thumbnail if provided
+        const file = await uploadImage(req, res, "products");
         const { id } = req.params;
 
         const {
@@ -284,8 +286,7 @@ export const updateById = async (req, res) => {
         if (isBestSeller !== undefined) body.isBestSeller = isBestSeller;
         if (isSale !== undefined) body.isSale = isSale;
 
-        // Upload new thumbnail if provided
-        const file = await uploadImage(req, res, "products");
+
 
         if (file) {
             body.thumbnail = file.path;
@@ -307,6 +308,42 @@ export const updateById = async (req, res) => {
         });
 
     } catch (error) {
+        return res.status(500).json({
+            message: error.message || "Internal Server Error",
+            success: false
+        });
+    }
+};
+
+
+
+// UPDATE PRODUCT STATUS
+export const uploadImages = async (req, res) => {
+    try {
+        console.log("Hello from server")
+        const files = await uploadImage(req, res, "products", true);
+        const { id } = req.params;
+        const product = await ProductModel.findById(id);
+        console.log(product)
+        if (!product) {
+            return res.status(404).json({
+                message: "Product not found",
+                success: false
+            });
+        }
+
+        const images = files.map((file) => file.path)
+        product.images.push(...images)
+        await product.save();
+
+        return res.status(200).json({
+            message: "Product image upload successfully",
+            success: true,
+
+        });
+
+    } catch (error) {
+        console.log(error)
         return res.status(500).json({
             message: error.message || "Internal Server Error",
             success: false

@@ -65,7 +65,7 @@ function Products() {
               <tr className="border-b border-gray-200 text-sm text-gray-700">
 
                 <th className="px-6 py-5 font-medium">
-                   Name
+                  Name
                 </th>
 
                 <th className="px-4 py-5 font-medium">
@@ -144,7 +144,10 @@ function Products() {
 
                       {activeMenu === product._id && (
                         <Action
-
+                          UploadImages={() => {
+                            navigate(`/admin/product/upload-images/${product._id}`)
+                            setActiveMenu(null);
+                          }}
                           onEdit={() => {
                             navigate(`/admin/product/edit/${product._id}`)
                             setActiveMenu(null);

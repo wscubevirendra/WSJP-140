@@ -3,7 +3,7 @@ import { CloudinaryStorage } from "multer-storage-cloudinary";
 import cloudinary from "../config/cloudinary.js";
 
 
-const uploadImage = (req, res, folder) => {
+const uploadImage = (req, res, folder, multiple = false) => {
     // Create Cloudinary storage for the selected folder.
     const storage = new CloudinaryStorage({
         cloudinary,
@@ -20,12 +20,15 @@ const uploadImage = (req, res, folder) => {
         },
     });
     // Convert Multer callback into a Promise.
+
+    const uploader = multiple ? upload.array("images") : upload.single("image")
+
     return new Promise((resolve, reject) => {
-        upload.single("image")(req, res, (error) => {
+        uploader(req, res, (error) => {
             if (error) {
                 return reject(error);
             }
-            resolve(req.file);
+            resolve(multiple ? req.files : req.file);
         });
     });
 };
