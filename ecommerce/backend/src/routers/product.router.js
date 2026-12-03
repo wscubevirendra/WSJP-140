@@ -9,6 +9,6 @@ router.patch("/status-update/:id", statusUpdate);
 router.delete("/delete/:id", deleteById);
 router.put("/update/:id", updateById);
 router.patch("/flag-update/:id", fieldUpdate);
-router.post("/product/upload-images/:id",uploadImages)
+router.post("/upload-images/:id",uploadImages)
 
 export default router;

@@ -13,6 +13,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "axios": "^1.21.1",
     "dotenv": "^18.0.10",
+    "lucide-react": "^1.86.0",
     "primeicons": "^8.1.0",
     "primereact": "^11.2.4",
     "quill": "^2.0.3",

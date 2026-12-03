@@ -144,6 +144,10 @@ function Products() {
 
                       {activeMenu === product._id && (
                         <Action
+                          onView={() => {
+                            navigate(`/admin/product/view/${product._id}`)
+                            setActiveMenu(null);
+                          }}
                           UploadImages={() => {
                             navigate(`/admin/product/upload-images/${product._id}`)
                             setActiveMenu(null);

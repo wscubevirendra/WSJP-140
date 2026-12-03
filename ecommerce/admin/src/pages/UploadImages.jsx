@@ -23,7 +23,7 @@ export default function UploadImages() {
 
             if (response.data.success) {
                 toast.success(response.data.message);
-                navigate("/admin/product");
+                navigate("/admin/products");
             }
         
         } catch (error) {

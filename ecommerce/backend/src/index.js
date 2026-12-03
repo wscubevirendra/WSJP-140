@@ -5,6 +5,7 @@ import cors from "cors";
 import connectDB from "./config/db.config.js";
 import categoryRouter from "./routers/category.router.js";
 import productRouter from "./routers/product.router.js";
+import userRouter from "./routers/user.router.js";
 
 // Create Express application
 const app = express();
@@ -14,6 +15,7 @@ app.use(express.json());
 app.use(cors({ origin: ["http://localhost:5173", "http://localhost:3000"] }))
 app.use("/api/category", categoryRouter);
 app.use("/api/product", productRouter);
+app.use("/api/user", userRouter);
 
 // Connect Database and Start Server
 const startServer = async () => {

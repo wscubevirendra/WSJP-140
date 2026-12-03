@@ -10,6 +10,7 @@ import CategoryForm from './pages/CategoryForm'
 import { Toaster } from 'sonner'
 import AddProduct from './pages/AddProduct'
 import UploadImages from './pages/UploadImages'
+import ViewProduct from './pages/ViewProduct'
 
 export default function App() {
   const routers = createBrowserRouter([
@@ -52,6 +53,10 @@ export default function App() {
         {
           path: "/admin/product/upload-images/:id",
           element: <UploadImages />
+        },
+        {
+          path: "/admin/product/view/:id",
+          element:<ViewProduct/>
         },
         {
           path: "*",
