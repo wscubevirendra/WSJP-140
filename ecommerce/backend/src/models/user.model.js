@@ -82,8 +82,7 @@ const userSchema = new mongoose.Schema(
 
         // OTP verification
         otp: {
-            type: String,
-            select: false,
+            type: String
         },
 
         otpExpire: {

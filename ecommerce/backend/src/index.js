@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 import connectDB from "./config/db.config.js";
 import categoryRouter from "./routers/category.router.js";
 import productRouter from "./routers/product.router.js";
@@ -12,7 +13,8 @@ const app = express();
 
 // Middleware
 app.use(express.json());
-app.use(cors({ origin: ["http://localhost:5173", "http://localhost:3000"] }))
+app.use(cookieParser());    
+app.use(cors({ origin: ["http://localhost:5173", "http://localhost:3000"], credentials: true }));
 app.use("/api/category", categoryRouter);
 app.use("/api/product", productRouter);
 app.use("/api/user", userRouter);

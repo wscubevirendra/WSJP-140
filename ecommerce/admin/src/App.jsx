@@ -11,59 +11,70 @@ import { Toaster } from 'sonner'
 import AddProduct from './pages/AddProduct'
 import UploadImages from './pages/UploadImages'
 import ViewProduct from './pages/ViewProduct'
+import ProtectRoutes from './components/ProtectRoutes.jsx'
+import Login from './pages/Login.jsx'
 
 export default function App() {
   const routers = createBrowserRouter([
     {
-      path: "/admin",
-      element: <Layout />,
+
+      element: <ProtectRoutes />,
       children: [
         {
           path: "/admin",
-          element: <DashBoard />
-        },
-        {
-          path: "/admin/analytics",
-          element: <Analytics />
-        },
-        {
-          path: "/admin/products",
-          element: <Products />
-        },
-        {
-          path: "/admin/categories",
-          element: <Categories />
-        },
-        {
-          path: "/admin/category/add",
-          element: <CategoryForm />
-        },
-        {
-          path: "/admin/category/edit/:id",
-          element: <CategoryForm />
-        },
-        {
-          path: "/admin/product/add",
-          element: <AddProduct />
-        },
-        {
-          path: "/admin/product/edit/:id",
-          element: <AddProduct />
-        },
-        {
-          path: "/admin/product/upload-images/:id",
-          element: <UploadImages />
-        },
-        {
-          path: "/admin/product/view/:id",
-          element:<ViewProduct/>
-        },
-        {
-          path: "*",
-          element: <NotFound />
+          element: <Layout />,
+          children: [
+            {
+              path: "/admin",
+              element: <DashBoard />
+            },
+            {
+              path: "/admin/analytics",
+              element: <Analytics />
+            },
+            {
+              path: "/admin/products",
+              element: <Products />
+            },
+            {
+              path: "/admin/categories",
+              element: <Categories />
+            },
+            {
+              path: "/admin/category/add",
+              element: <CategoryForm />
+            },
+            {
+              path: "/admin/category/edit/:id",
+              element: <CategoryForm />
+            },
+            {
+              path: "/admin/product/add",
+              element: <AddProduct />
+            },
+            {
+              path: "/admin/product/edit/:id",
+              element: <AddProduct />
+            },
+            {
+              path: "/admin/product/upload-images/:id",
+              element: <UploadImages />
+            },
+            {
+              path: "/admin/product/view/:id",
+              element: <ViewProduct />
+            },
+            {
+              path: "*",
+              element: <NotFound />
+            }
+          ]
         }
-
       ]
+    },
+    {
+      path: "/login",
+      element: <Login />
     }
   ])
   return (

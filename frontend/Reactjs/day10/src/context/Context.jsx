@@ -14,7 +14,6 @@ export default function Context({ children }) {
         []
     )
 
-
     useEffect(
         () => {
             localStorage.setItem("cart", JSON.stringify(cart));
