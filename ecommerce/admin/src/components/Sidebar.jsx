@@ -38,14 +38,14 @@ const appItems = [
     path: "/admin/categories",
   },
   {
-    name: "Product",
+    name: "Products",
     icon: FiCalendar,
     path: "/admin/products",
   },
   {
-    name: "Email",
+    name: "Users",
     icon: FiMail,
-    path: "/admin/email",
+    path: "/admin/users",
   },
   {
     name: "Kanban",
@@ -125,15 +125,15 @@ function Sidebar() {
                   to={item.path}
                   title={collapsed ? item.name : ""}
                   className={`flex items-center gap-4 rounded-xl px-4 py-3.5 transition-all duration-200 ${active
-                      ? "bg-[#155e52] text-white"
-                      : "text-gray-700 hover:bg-gray-100"
+                    ? "bg-[#155e52] text-white"
+                    : "text-gray-700 hover:bg-gray-100"
                     }`}
                 >
                   <Icon
                     size={23}
                     className={`shrink-0 ${active
-                        ? "text-[#8acb66]"
-                        : "text-gray-500"
+                      ? "text-[#8acb66]"
+                      : "text-gray-500"
                       }`}
                   />
 
@@ -173,15 +173,15 @@ function Sidebar() {
                   to={item.path}
                   title={collapsed ? item.name : ""}
                   className={`flex items-center gap-4 rounded-xl px-4 py-3.5 transition-all duration-200 ${active
-                      ? "bg-[#155e52] text-white"
-                      : "text-gray-700 hover:bg-gray-100"
+                    ? "bg-[#155e52] text-white"
+                    : "text-gray-700 hover:bg-gray-100"
                     }`}
                 >
                   <Icon
                     size={23}
                     className={`shrink-0 ${active
-                        ? "text-[#8acb66]"
-                        : "text-gray-500"
+                      ? "text-[#8acb66]"
+                      : "text-gray-500"
                       }`}
                   />
 

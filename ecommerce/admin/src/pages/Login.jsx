@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import {
     FiMail,
     FiLock,
@@ -13,10 +13,20 @@ import {
 } from "react-icons/fi";
 import useAuth from "../hooks/useAuth.jsx";
 import { toast } from "sonner";
+import AuthLoading from "../components/AuthLoading.jsx";
 
 export default function Login() {
+    const { login, isAuthenticated, loading } = useAuth();
+    if (loading) {
+        return <AuthLoading />
+    }
+
+    if (isAuthenticated) {
+        return <Navigate to="/admin" replace />
+    }
+
     const navigate = useNavigate();
-    const { login, isAuthenticated } = useAuth();
+
     const [showPassword, setShowPassword] = useState(false);
     const [formData, setFormData] = useState({
         email: "",
@@ -35,13 +45,12 @@ export default function Login() {
 
     async function handleSubmit(e) {
         e.preventDefault();
-        const reponse = await login(formData);
-        if (reponse) {
-            toast.success(reponse.data.message);
+        const data = await login(formData);
+        if (data.success) {
+            toast.success(data.message);
             navigate("/admin");
         }
 
-        // Connect your login API here
     }
 
     return (

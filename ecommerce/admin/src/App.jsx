@@ -13,6 +13,7 @@ import UploadImages from './pages/UploadImages'
 import ViewProduct from './pages/ViewProduct'
 import ProtectRoutes from './components/ProtectRoutes.jsx'
 import Login from './pages/Login.jsx'
+import UserList from './pages/UserList.jsx'
 
 export default function App() {
   const routers = createBrowserRouter([
@@ -45,24 +46,29 @@ export default function App() {
               element: <CategoryForm />
             },
             {
-              path: "/admin/category/edit/:id",
+              path: "category/edit/:id",
               element: <CategoryForm />
             },
             {
-              path: "/admin/product/add",
+              path: "product/add",
               element: <AddProduct />
             },
             {
-              path: "/admin/product/edit/:id",
+              path: "product/edit/:id",
               element: <AddProduct />
             },
             {
-              path: "/admin/product/upload-images/:id",
+              path: "product/upload-images/:id",
               element: <UploadImages />
             },
             {
-              path: "/admin/product/view/:id",
+              path: "product/view/:id",
               element: <ViewProduct />
+            },
+            {
+              path:"users",
+              element:<UserList/>
+
             },
             {
               path: "*",

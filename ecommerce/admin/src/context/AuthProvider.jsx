@@ -1,5 +1,6 @@
 import { createContext, useState, useEffect } from 'react'
 import api from "../api/axiosInstance"
+import { toast } from 'sonner';
 
 const AuthContext = createContext();
 export default function AuthProvider({ children }) {
@@ -9,10 +10,9 @@ export default function AuthProvider({ children }) {
 
     async function checkAuth() {
         try {
+            setLoading(true)
             const response = await api.get("user/check-auth");
-            console.log("checkAuth response:", response.data);
             if (response.data.success) {
-                console.log(response.data)
                 setUser(response.data.user);
             }
         } catch (err) {
@@ -29,7 +29,7 @@ export default function AuthProvider({ children }) {
             const response = await api.post("user/login", credentials);
             if (response.data.success) {
                 setUser(response.data.user);
-                return { success: true };
+                return response.data;
             }
         } catch (err) {
             console.error("Error logging in:", err.response.data);
@@ -42,7 +42,7 @@ export default function AuthProvider({ children }) {
     }, [])
 
     return (
-        <AuthContext.Provider value={{ user, loading, isAuthenticated: Boolean(user),login }}>
+        <AuthContext.Provider value={{ user, loading, isAuthenticated: Boolean(user), login }}>
             {children}
         </AuthContext.Provider>
     )

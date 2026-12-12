@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Apne brand colors yahan define hain: bg-brand, text-brand, bg-cream etc. */
+@theme {
+  --color-brand: #7a1f3d;
+  --color-brand-dark: #5a1530;
+  --color-cream: #fbf6f0;
+  --color-gold: #c9964a;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --animate-marquee: marquee 30s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+body { background: var(--color-cream); color: #2a2024; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+}
