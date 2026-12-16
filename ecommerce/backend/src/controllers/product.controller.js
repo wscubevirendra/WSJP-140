@@ -1,4 +1,5 @@
 
+import categoryModel from "../models/category.model.js";
 import ProductModel from "../models/product.model.js";
 import uploadImage from "../utils/uploadImage.js";
 
@@ -89,9 +90,84 @@ export const create = async (req, res) => {
 
 
 // READ ALL PRODUCTS
+
 export const read = async (req, res) => {
     try {
-        const products = await ProductModel.find().populate("category", "name slug");
+        const {
+            onSale = "",
+            isNewArrival = "",
+            isBestSeller = "",
+            sort = "",
+            maxPrice = "",
+            minPrice = "",
+            category = ""
+        } = req.query;
+
+        const filter = {};
+
+        // Category filter
+        if (category) {
+            const cat = await categoryModel.findOne({ slug: category });
+
+            if (!cat) {
+                return res.status(404).json({
+                    message: "Category not found",
+                    success: false
+                });
+            }
+
+            filter.category = cat._id;
+        }
+
+        // Sale filter
+        if (onSale !== "") {
+            filter.isSale = onSale === "true";
+        }
+
+        // Best seller filter
+        if (isBestSeller !== "") {
+            filter.isBestSeller = isBestSeller === "true";
+        }
+
+        // New arrival filter
+        if (isNewArrival !== "") {
+            filter.isNewArrival = isNewArrival === "true";
+        }
+
+        // Price range filter
+        if (minPrice !== "" || maxPrice !== "") {
+            filter.discountPrice = {};
+
+            if (minPrice !== "") {
+                filter.discountPrice.$gte = Number(minPrice);
+            }
+
+            if (maxPrice !== "") {
+                filter.discountPrice.$lte = Number(maxPrice);
+            }
+        }
+
+        // Sorting
+        let sortOption = { createdAt: -1 };
+
+        if (sort === "price-asc") {
+            sortOption = { discountPrice: 1 };
+        }
+
+        if (sort === "price-desc") {
+            sortOption = { discountPrice: -1 };
+        }
+
+
+        if (sort === "oldest") {
+            sortOption = { createdAt: 1 };
+        }
+
+        const products = await ProductModel
+            .find(filter)
+            .populate("category", "name slug")
+            .sort(sortOption);
+
         return res.status(200).json({
             message: "Product data fetched successfully",
             success: true,

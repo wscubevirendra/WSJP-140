@@ -11,7 +11,7 @@ function formatProduct(p) {
     slug: p.slug,
     name: p.name,
     price: p.price,
-    mrp: p.mrp || p.price,
+    discountPrice: p.discountPrice || p.price,
     rating: p.rating || 0,
     thumbnail: p.thumbnail,
     description: p.description || "",
@@ -67,7 +67,7 @@ export async function getProductBySlug(slug) {
 export async function getCategories() {
   try {
     const res = await api.get("/category");
-    const list = res.data.categories || res.data;
+    const list = res.data.categories;
     return list.map(formatCategory);
   } catch {
     return fallbackCategories;

@@ -43,7 +43,7 @@ export const create = async (req, res) => {
 export const read = async (req, res) => {
     try {
         const categories = await categoryModel.find();
-        console.log(categories)
+        // console.log(categories)
         res.status(200).json({
             message: "Category Data Fetched",
             success: true,

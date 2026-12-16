@@ -28,7 +28,6 @@ const boxStyle = "h-4 w-4 cursor-pointer accent-brand"; // accent-brand = checkb
 export default function ShopFilters({ categories }) {
   const router = useRouter();
   const params = useSearchParams();
-  console.log(params,"params")
 
   // Abhi URL me jo filters lage hain category="slug"
   const category = params.get("category") || "";
