@@ -1,8 +1,11 @@
+'use client'
 import Image from "next/image";
 import Link from "next/link";
 import { logo, navLinks } from "@/data/site";
+import useAuth from "@/hooks/useAuth";
 
 export default function Navbar() {
+  const { user, loading } = useAuth();
   return (
     <header className="sticky top-0 z-40 border-b border-brand/10 bg-cream/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
@@ -18,6 +21,8 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-4 text-sm font-medium">
+          <span>{loading ? "loading..." : user?.name}</span>
+
           <Link href="/shop" className="hover:text-brand">Shop</Link>
           <Link href="/orders" className="hidden hover:text-brand sm:block">Orders</Link>
           <span className="rounded-full bg-brand px-3 py-1 text-xs text-white">Cart (0)</span>
