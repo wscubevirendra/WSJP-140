@@ -19,7 +19,7 @@ export const addToCartAPI = async (data) => {
 // Merge guest cart after login
 export const mergeCartAPI = async (items) => {
     const response = await api.post(
-        `/merge`,
+        `/cart/merge`,
         { items }
     );
 

@@ -7,6 +7,7 @@ import connectDB from "./config/db.config.js";
 import categoryRouter from "./routers/category.router.js";
 import productRouter from "./routers/product.router.js";
 import userRouter from "./routers/user.router.js";
+import cartRouter from "./routers/cart.router.js"
 
 // Create Express application
 const app = express();
@@ -18,6 +19,7 @@ app.use(cors({ origin: ["http://localhost:5173", "http://localhost:3000"], crede
 app.use("/api/category", categoryRouter);
 app.use("/api/product", productRouter);
 app.use("/api/user", userRouter);
+app.use("/api/cart", cartRouter);
 
 // Connect Database and Start Server
 const startServer = async () => {
